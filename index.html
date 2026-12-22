@@ -80,7 +80,20 @@ footer{text-align:center;color:#98778a;font-size:.82rem;padding:16px}
 .firebase-panel .status{font-size:.82rem;min-height:1.2em;color:#80546b}
 .response-item{background:white;border:1px solid #f0dce6;border-radius:13px;padding:12px;margin-top:10px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:.85rem;line-height:1.5}
 #adminPanel input{margin-top:7px}
-</style>
+
+.floating-responses {
+ position:fixed; right:16px; bottom:20px; z-index:999;
+ border:0; border-radius:30px; padding:12px 18px;
+ background:#a64d78; color:white; box-shadow:0 5px 20px #0003;
+}
+.responses-popup {
+ position:fixed; right:16px; bottom:75px; z-index:1000;
+ width:min(340px,calc(100% - 32px)); max-height:70vh;
+ overflow-y:auto; background:white; border-radius:18px;
+ box-shadow:0 8px 35px #0004;
+}
+.responses-popup.hidden { display:none; }
+\n</style>
 </head>
 <body>
 <div class="aurora a1"></div><div class="aurora a2"></div>
@@ -92,10 +105,15 @@ footer{text-align:center;color:#98778a;font-size:.82rem;padding:16px}
  <p>J'ai préparé un petit univers avec quelques idées pour nous. Prends ton temps, choisis ce qui te ferait plaisir et surtout, sois sincère. 💗</p>
 </header>
 
-<section class="card" id="earlyLetterAccess">
+<button id="openResponses" class="floating-responses" type="button">
+ 💌 Réponses
+</button>
+
+<section id="earlyLetterAccess" class="responses-popup hidden">
  <div class="firebase-panel">
+  <button id="closeResponses" type="button">✕</button>
   <h3>💌 Voir les réponses</h3>
-  <p>Entre le code pour consulter les réponses déjà enregistrées, sans remplir les questions.</p>
+  <p>Entre le code pour consulter les réponses.</p>
   <label for="earlyAccessCode">Code d’accès</label>
   <input id="earlyAccessCode" type="password" autocomplete="off" placeholder="Entre le code">
   <button class="secondary" id="earlyAdminLogin" type="button">Voir les réponses</button>
@@ -311,5 +329,14 @@ earlyLogin.addEventListener("click", async () => {
 });
 </script>
 
-</body>
+
+<script>
+document.getElementById("openResponses").addEventListener("click", () => {
+ document.getElementById("earlyLetterAccess").classList.remove("hidden");
+});
+document.getElementById("closeResponses").addEventListener("click", () => {
+ document.getElementById("earlyLetterAccess").classList.add("hidden");
+});
+</script>
+\n</body>
 </html>
