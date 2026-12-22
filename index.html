@@ -91,12 +91,26 @@ footer{text-align:center;color:#98778a;font-size:.82rem;padding:16px}
  <h1>Ambyyy...!!</h1>
  <p>J'ai préparé un petit univers avec quelques idées pour nous. Prends ton temps, choisis ce qui te ferait plaisir et surtout, sois sincère. 💗</p>
 </header>
+
+<section class="card" id="earlyLetterAccess">
+ <div class="firebase-panel">
+  <h3>💌 Voir les réponses</h3>
+  <p>Entre le code pour consulter les réponses déjà enregistrées, sans remplir les questions.</p>
+  <label for="earlyAccessCode">Code d’accès</label>
+  <input id="earlyAccessCode" type="password" autocomplete="off" placeholder="Entre le code">
+  <button class="secondary" id="earlyAdminLogin" type="button">Voir les réponses</button>
+  <p class="status" id="earlyAdminStatus" aria-live="polite"></p>
+  <div id="earlyResponses"></div>
+ </div>
+</section>
+
 <section class="card" id="wizard">
  <div class="progress-head"><span id="stepLabel">Un petit choix pour commencer</span><span id="stepCount">1 / 7</span></div>
  <div class="progress"><div class="bar" id="bar"></div></div>
  <div id="question"></div>
  <div class="actions"><button class="secondary hidden" id="back" type="button">← Retour</button><button class="primary" id="next" type="button">Continuer ✨</button></div>
  <p class="hint">Tu peux choisir plusieurs réponses quand c'est proposé, écrire ton idée ou passer une question. Il n'y a aucune mauvaise réponse. 🤍</p>
+ <p class="share-note" id="autosaveStatus" aria-live="polite">Enregistrement automatique activé 💗</p>
 </section>
 <section class="card hidden finish" id="finish">
  <div class="finish-icon">💌</div>
@@ -104,18 +118,8 @@ footer{text-align:center;color:#98778a;font-size:.82rem;padding:16px}
  <p class="desc">Voici tes envies. On pourra en discuter tranquillement et choisir ensemble ce qui nous convient.</p>
  <div class="summary" id="summary"></div>
  <p class="endline">Merci d'avoir partagé tes idées avec moi. J'ai hâte de créer de beaux moments avec toi. ✨</p>
- <button class="primary" style="width:100%" id="saveAnswers">Enregistrer mes réponses 💗</button>
- <p class="share-note" id="saveStatus">Les réponses seront enregistrées en ligne dans Firebase.</p>
- <div class="firebase-panel" id="adminPanel">
-  <h3>💌 Rubrique Lettre</h3>
-  <p>Entre le code pour découvrir les réponses enregistrées.</p>
-  <label for="accessCode">Code d’accès</label>
-  <input id="accessCode" type="password" autocomplete="off" placeholder="Entre le code">
-  <button class="secondary" id="adminLogin" type="button">Accéder aux réponses</button>
-  <button class="secondary hidden" id="adminLogout" type="button">Fermer l’accès</button>
-  <p class="status" id="adminStatus" aria-live="polite"></p>
-  <div id="responses"></div>
- </div>
+ <p class="share-note" id="saveStatus">Tes choix sont enregistrés automatiquement pendant que tu réponds. 💗</p>
+
  <button class="secondary" style="width:100%;margin-top:10px" id="restart">Revoir les questions ↻</button>
 </section>
 <footer>Un peu de douceur, quelques étoiles et plein de jolies idées ✨</footer>
@@ -148,16 +152,28 @@ function render(){
   const n=Number(b.dataset.i);
   a.selected=s.multi?(a.selected.includes(n)?a.selected.filter(x=>x!==n):[...a.selected,n]):[n];
   render();
+  window.saveLetterProgress?.("choix modifié");
  }));
- const ta=document.getElementById('answerText');if(ta)ta.addEventListener('input',()=>a.text=ta.value);
+ const ta=document.getElementById('answerText');
+ if(ta){
+  let typingTimer;
+  ta.addEventListener('input',()=>{
+   a.text=ta.value;
+   const status=document.getElementById('autosaveStatus');
+   if(status)status.textContent='Enregistrement…';
+   clearTimeout(typingTimer);
+   typingTimer=setTimeout(()=>window.saveLetterProgress?.('message modifié'),700);
+  });
+ }
  back.classList.toggle('hidden',index===0);
  next.textContent=index===steps.length-1?'Découvrir le récapitulatif 💌':'Continuer ✨';
 }
 next.addEventListener('click',()=>{
  const ta=document.getElementById('answerText');if(ta)answers[index].text=ta.value;
+ window.saveLetterProgress?.('continuer');
  if(index<steps.length-1){index++;render();}else showFinish();
 });
-back.addEventListener('click',()=>{if(index>0){index--;render();}});
+back.addEventListener('click',()=>{if(index>0){index--;render();window.saveLetterProgress?.('retour');}});
 function buildText(){
  let out='💗 Les choix d’Ambyyy...!! pour Lyam 💗\n\n';
  steps.forEach((s,i)=>{
@@ -180,7 +196,7 @@ function showFinish(){
  window.scrollTo({top:0,behavior:'smooth'});
 }
 document.getElementById('restart').addEventListener('click',()=>{
- index=0;answers.forEach(a=>{a.selected=[];a.text='';});
+ index=0;answers.forEach(a=>{a.selected=[];a.text='';});window.saveLetterProgress?.('questionnaire recommencé');
  document.getElementById('finish').classList.add('hidden');document.getElementById('wizard').classList.remove('hidden');render();window.scrollTo({top:0,behavior:'smooth'});
 });
 for(let i=0;i<7;i++){const e=document.createElement('span');e.className='spark';e.textContent=['✦','♡','✧'][i%3];e.style.left=(8+i*13)+'vw';e.style.animationDelay=(i*1.15)+'s';e.style.fontSize=(12+(i%3)*3)+'px';document.body.appendChild(e);}
@@ -203,84 +219,95 @@ const firebaseConfig = {
 const ACCESS_CODE = "AMBY2026";
 const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
-const saveButton = document.getElementById("saveAnswers");
-const saveStatus = document.getElementById("saveStatus");
-const adminStatus = document.getElementById("adminStatus");
-const responsesBox = document.getElementById("responses");
-const loginButton = document.getElementById("adminLogin");
-const logoutButton = document.getElementById("adminLogout");
-const accessInput = document.getElementById("accessCode");
+const autosaveStatus = document.getElementById("autosaveStatus");
+const earlyStatus = document.getElementById("earlyAdminStatus");
+const earlyResponses = document.getElementById("earlyResponses");
+const earlyLogin = document.getElementById("earlyAdminLogin");
+const earlyCode = document.getElementById("earlyAccessCode");
 
-saveButton.addEventListener("click", async () => {
-  saveButton.disabled = true;
-  saveStatus.textContent = "Enregistrement en cours…";
-  try {
-    await addDoc(collection(db, "reponses_lettre"), {
-      answers: steps.map((step, i) => ({
-        question: step.title,
-        choices: answers[i].selected.map(n => step.items?.[n]?.[1]).filter(Boolean),
-        message: answers[i].text.trim()
-      })),
-      createdAt: serverTimestamp()
-    });
-    saveStatus.textContent = "Tes réponses ont bien été enregistrées. Merci 💗";
-    saveButton.textContent = "Réponses enregistrées ✓";
-  } catch (error) {
+const sessionKey = "lettre_session_id";
+let sessionId = localStorage.getItem(sessionKey);
+if (!sessionId) {
+  sessionId = (crypto.randomUUID ? crypto.randomUUID() : "s" + Date.now() + Math.random().toString(16).slice(2));
+  localStorage.setItem(sessionKey, sessionId);
+}
+let saveQueue = Promise.resolve();
+
+function snapshotAnswers() {
+  return steps.map((step, i) => ({
+    question: step.title,
+    choices: answers[i].selected.map(n => step.items?.[n]?.[1]).filter(Boolean),
+    message: answers[i].text.trim()
+  }));
+}
+
+function saveProgress(action) {
+  const payload = {
+    sessionId,
+    action,
+    answers: snapshotAnswers(),
+    currentStep: index + 1,
+    createdAt: serverTimestamp()
+  };
+  saveQueue = saveQueue.then(async () => {
+    await addDoc(collection(db, "reponses_lettre"), payload);
+    autosaveStatus.textContent = "Réponse enregistrée automatiquement ✓";
+  }).catch(error => {
     console.error(error);
-    saveStatus.textContent = "Impossible d'enregistrer. Vérifie les règles Firestore et la connexion.";
-    saveButton.disabled = false;
-  }
-});
+    autosaveStatus.textContent = "Enregistrement impossible. Vérifie la connexion et les règles Firestore.";
+  });
+  return saveQueue;
+}
+window.saveLetterProgress = saveProgress;
 
 async function loadResponses() {
-  responsesBox.innerHTML = "";
+  earlyResponses.innerHTML = "";
+  earlyStatus.textContent = "Chargement des réponses…";
   const q = query(collection(db, "reponses_lettre"), orderBy("createdAt", "desc"));
   const snap = await getDocs(q);
   if (snap.empty) {
-    responsesBox.textContent = "Aucune réponse enregistrée pour le moment.";
+    earlyResponses.textContent = "Aucune réponse enregistrée pour le moment.";
+    earlyStatus.textContent = "";
     return;
   }
+  const latestBySession = new Map();
   snap.forEach(docSnap => {
     const data = docSnap.data();
+    const key = data.sessionId || docSnap.id;
+    if (!latestBySession.has(key)) latestBySession.set(key, data);
+  });
+  let number = 0;
+  for (const data of latestBySession.values()) {
+    number++;
     const item = document.createElement("div");
     item.className = "response-item";
-    item.textContent = (data.answers || []).map(a =>
-      a.question + "\\n" +
-      ((a.choices || []).length ? a.choices.join(" · ") : "Aucun choix") +
-      (a.message ? "\\nMessage : " + a.message : "")
-    ).join("\\n\\n");
-    responsesBox.appendChild(item);
-  });
+    const date = data.createdAt?.toDate ? data.createdAt.toDate().toLocaleString("fr-FR") : "Date indisponible";
+    const content = (data.answers || []).map(a =>
+      a.question + "\n" +
+      ((a.choices || []).length ? a.choices.join(" · ") : "Pas encore de choix") +
+      (a.message ? "\nMessage : " + a.message : "")
+    ).join("\n\n");
+    item.textContent = "Réponse " + number + " — " + date + "\n\n" + content;
+    earlyResponses.appendChild(item);
+  }
+  earlyStatus.textContent = latestBySession.size + " réponse(s) trouvée(s) 💗";
 }
 
-loginButton.addEventListener("click", async () => {
-  if (accessInput.value.trim() !== ACCESS_CODE) {
-    adminStatus.textContent = "Code incorrect. Réessaie.";
+earlyLogin.addEventListener("click", async () => {
+  if (earlyCode.value.trim() !== ACCESS_CODE) {
+    earlyStatus.textContent = "Code incorrect. Réessaie.";
     return;
   }
-  loginButton.classList.add("hidden");
-  logoutButton.classList.remove("hidden");
-  accessInput.classList.add("hidden");
-  adminStatus.textContent = "Code accepté. Chargement des réponses…";
+  earlyLogin.disabled = true;
   try {
     await loadResponses();
-    adminStatus.textContent = "Accès autorisé 💗";
+    earlyCode.classList.add("hidden");
+    earlyLogin.classList.add("hidden");
   } catch (error) {
     console.error(error);
-    adminStatus.textContent = "Impossible de charger les réponses. Vérifie les règles Firestore.";
-    loginButton.classList.remove("hidden");
-    logoutButton.classList.add("hidden");
-    accessInput.classList.remove("hidden");
+    earlyStatus.textContent = "Impossible de charger les réponses. Vérifie les règles Firestore.";
+    earlyLogin.disabled = false;
   }
-});
-
-logoutButton.addEventListener("click", () => {
-  responsesBox.innerHTML = "";
-  accessInput.value = "";
-  accessInput.classList.remove("hidden");
-  loginButton.classList.remove("hidden");
-  logoutButton.classList.add("hidden");
-  adminStatus.textContent = "Accès fermé.";
 });
 </script>
 
