@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f9e5ef">
+<title>Un petit univers pour Ambyyy 💗</title>
+<style>
+:root{--rose:#d66f9b;--berry:#9e5278;--plum:#69465f;--ink:#4d3545;--muted:#896d7d;--glass:#ffffffc9;--line:#f0cbdc}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;color:var(--ink);font-family:ui-rounded,system-ui,-apple-system,"Segoe UI",sans-serif;background:linear-gradient(135deg,#fbeaf1 0%,#f4d9e8 48%,#e9e1f7 100%);overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.32;background-image:radial-gradient(#fff 1.2px,transparent 1.8px),radial-gradient(#fff 1px,transparent 1.6px);background-size:53px 53px,91px 91px;background-position:0 0,21px 31px;z-index:-2}
+.aurora{position:fixed;width:46vw;height:46vw;max-width:390px;max-height:390px;border-radius:50%;opacity:.18;pointer-events:none;z-index:-1;animation:drift 24s ease-in-out infinite alternate}
+.a1{background:radial-gradient(circle,#f6aeca 0%,#f6aeca55 42%,transparent 72%);top:-18%;left:-18%}.a2{background:radial-gradient(circle,#cbb6f0 0%,#cbb6f055 42%,transparent 72%);right:-20%;bottom:-20%;animation-delay:-8s}
+@keyframes drift{to{transform:translate(5vw,4vh)}}
+main{width:min(680px,92%);margin:auto;padding:24px 0 55px}
+.hero{text-align:center;padding:24px 14px 20px;animation:rise .8s both}
+.kicker{font-size:.7rem;letter-spacing:.19em;text-transform:uppercase;font-weight:800;color:#a46182}
+h1{font:clamp(2.6rem,10vw,4.7rem)/1.02 Georgia,serif;color:var(--berry);margin:12px 0 10px;text-shadow:0 5px 25px #d98caf35}
+.hero p{max-width:480px;margin:0 auto;line-height:1.7;color:#72566a}
+.bloom{display:inline-grid;place-items:center;width:60px;height:60px;border-radius:50%;background:#ffffff9c;box-shadow:0 8px 25px #c87ea52b;font-size:1.8rem;animation:bob 3s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-7px) rotate(5deg)}}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+.card{position:relative;background:#fffafdeF;border:1px solid #fff;border-radius:26px;padding:clamp(19px,5vw,30px);box-shadow:0 8px 24px #85506d12;margin:14px 0;overflow:hidden}
+.card:after{content:"";position:absolute;width:170px;height:170px;border-radius:50%;background:#f8d6e5;opacity:.16;right:-90px;top:-100px;pointer-events:none}
+.progress-head{display:flex;align-items:center;justify-content:space-between;color:#956b82;font-size:.8rem;font-weight:750}
+.progress{height:7px;border-radius:99px;background:#f2dce7;margin:12px 0 24px;overflow:hidden}
+.bar{height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#e88fb4,#b99bdc);transition:width .65s cubic-bezier(.2,.8,.2,1)}
+#question{animation:questionIn .55s cubic-bezier(.2,.8,.2,1) both}
+@keyframes questionIn{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+h2{font:clamp(1.55rem,5vw,2rem)/1.2 Georgia,serif;color:var(--berry);margin:0 0 9px}
+.desc{color:var(--muted);line-height:1.65;margin:0 0 18px;font-size:.95rem}
+.options{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.option{position:relative;isolation:isolate;min-height:112px;border:1.5px solid var(--line);border-radius:19px;background:linear-gradient(145deg,#fffafd,#fff4f8);padding:14px 13px;text-align:left;color:var(--ink);font:inherit;cursor:pointer;transition:transform .24s,border-color .24s,box-shadow .24s,background .24s;overflow:hidden}
+.option:before{content:"";position:absolute;inset:0;background:linear-gradient(120deg,transparent 20%,#fff9 48%,transparent 75%);transform:translateX(-120%);transition:transform .6s;z-index:-1}
+.option:hover:before{transform:translateX(120%)}
+.option:hover{transform:translateY(-3px);border-color:#dc91b1;box-shadow:0 5px 13px #c77c9c18}
+.option.selected{background:linear-gradient(140deg,#ffe6f0,#f5e9fc);border:2px solid #cb6e98;box-shadow:0 5px 14px #c77c9c1c;transform:translateY(-1px)}
+.option .emoji{display:block;font-size:1.7rem;margin-bottom:7px;transition:transform .25s}
+.option.selected .emoji{transform:scale(1.16) rotate(-7deg)}
+.option strong{display:block;font-size:.92rem}
+.option small{display:block;color:#8a6e7e;font-size:.75rem;line-height:1.35;margin-top:4px}
+.tick{position:absolute;right:10px;top:9px;width:22px;height:22px;border-radius:50%;background:#ce7098;color:white;display:grid;place-items:center;font-size:.75rem;opacity:0;transform:scale(.5);transition:.2s}
+.option.selected .tick{opacity:1;transform:scale(1)}
+.actions{display:flex;gap:10px;margin-top:22px;align-items:center}
+button{font:inherit;cursor:pointer}
+.primary,.secondary{border:0;border-radius:999px;padding:14px 19px;font-weight:800;transition:transform .2s,box-shadow .2s,filter .2s}
+.primary{flex:1;color:white;background:linear-gradient(105deg,#d96f9b,#b27fb4 58%,#9d86c5);box-shadow:0 9px 22px #b46d9738}
+.primary:hover{transform:translateY(-2px);box-shadow:0 12px 27px #b46d9744;filter:saturate(1.08)}
+.secondary{background:#f8e8f0;color:#875a73}
+button:active{transform:scale(.97)}
+.field{margin-top:15px}
+.field label{font-size:.9rem;font-weight:750}
+input,textarea{width:100%;margin-top:8px;border:1px solid #e8c4d4;border-radius:15px;padding:14px;background:#fffdfd;color:var(--ink);font:inherit;outline:none;transition:border-color .2s,box-shadow .2s}
+input:focus,textarea:focus{border-color:#ce7b9f;box-shadow:0 0 0 4px #eabbd033}
+textarea{min-height:108px;resize:vertical}
+.hint{font-size:.8rem;color:#957789;line-height:1.5;margin:14px 0 0}
+.hidden{display:none!important}
+.finish{text-align:center}
+.finish-icon{font-size:2.5rem;animation:bob 2.8s infinite}
+.summary{background:#fff5f9;border:1px solid #f0d2df;border-radius:19px;text-align:left;padding:16px;margin:18px 0;line-height:1.6}
+.summary .answer{padding:10px 0;border-bottom:1px solid #f1dce5}
+.summary .answer:last-child{border:0}
+.summary strong{color:#965473}
+.endline{font:1.2rem Georgia,serif;color:#a05278;line-height:1.5;margin:15px 0}
+.share-note{font-size:.8rem;line-height:1.5;color:#8a6c7d;margin:12px 0 0}
+footer{text-align:center;color:#98778a;font-size:.82rem;padding:16px}
+.spark{position:fixed;pointer-events:none;color:white;z-index:-1;animation:float 9s linear infinite;text-shadow:0 0 10px #fff}
+@keyframes float{0%{transform:translateY(105vh);opacity:0}15%{opacity:.65}90%{opacity:.55}100%{transform:translateY(-12vh);opacity:0}}
+@media(max-width:410px){main{width:93%;padding-top:12px}.options{gap:8px}.option{padding:12px 10px;min-height:106px}.option small{font-size:.71rem}.actions{gap:7px}.secondary{padding:13px 14px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;scroll-behavior:auto!important;transition:none!important}}
+@media(max-width:600px){.aurora{animation:none;opacity:.13}.card{box-shadow:0 5px 16px #85506d12}.option:hover{transform:none;box-shadow:none}.primary:hover{transform:none}}
+@media(max-width:380px){.hero{padding-top:15px}.bloom{width:50px;height:50px}.option{min-height:100px}.progress{margin-bottom:18px}}
+
+.firebase-panel{margin-top:14px;padding:16px;border:1px solid #f0cbdc;border-radius:18px;background:#fff7fb;text-align:left}
+.firebase-panel h3{font:1.15rem Georgia,serif;color:var(--berry);margin:0 0 8px}
+.firebase-panel p{font-size:.84rem;line-height:1.5;color:var(--muted)}
+.firebase-panel button{margin-top:9px}
+.firebase-panel .status{font-size:.82rem;min-height:1.2em;color:#80546b}
+.response-item{background:white;border:1px solid #f0dce6;border-radius:13px;padding:12px;margin-top:10px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:.85rem;line-height:1.5}
+#adminPanel input{margin-top:7px}
+</style>
+</head>
+<body>
+<div class="aurora a1"></div><div class="aurora a2"></div>
+<main>
+<header class="hero">
+ <div class="kicker">Une petite parenthèse rien que pour toi</div>
+ <div class="bloom">🌷</div>
+ <h1>Ambyyy...!!</h1>
+ <p>J'ai préparé un petit univers avec quelques idées pour nous. Prends ton temps, choisis ce qui te ferait plaisir et surtout, sois sincère. 💗</p>
+</header>
+<section class="card" id="wizard">
+ <div class="progress-head"><span id="stepLabel">Un petit choix pour commencer</span><span id="stepCount">1 / 7</span></div>
+ <div class="progress"><div class="bar" id="bar"></div></div>
+ <div id="question"></div>
+ <div class="actions"><button class="secondary hidden" id="back" type="button">← Retour</button><button class="primary" id="next" type="button">Continuer ✨</button></div>
+ <p class="hint">Tu peux choisir plusieurs réponses quand c'est proposé, écrire ton idée ou passer une question. Il n'y a aucune mauvaise réponse. 🤍</p>
+</section>
+<section class="card hidden finish" id="finish">
+ <div class="finish-icon">💌</div>
+ <h2>Un petit programme à imaginer…</h2>
+ <p class="desc">Voici tes envies. On pourra en discuter tranquillement et choisir ensemble ce qui nous convient.</p>
+ <div class="summary" id="summary"></div>
+ <p class="endline">Merci d'avoir partagé tes idées avec moi. J'ai hâte de créer de beaux moments avec toi. ✨</p>
+ <button class="primary" style="width:100%" id="saveAnswers">Enregistrer mes réponses 💗</button>
+ <p class="share-note" id="saveStatus">Les réponses seront enregistrées en ligne dans Firebase.</p>
+ <div class="firebase-panel" id="adminPanel">
+  <h3>💌 Rubrique Lettre</h3>
+  <p>Entre le code pour découvrir les réponses enregistrées.</p>
+  <label for="accessCode">Code d’accès</label>
+  <input id="accessCode" type="password" autocomplete="off" placeholder="Entre le code">
+  <button class="secondary" id="adminLogin" type="button">Accéder aux réponses</button>
+  <button class="secondary hidden" id="adminLogout" type="button">Fermer l’accès</button>
+  <p class="status" id="adminStatus" aria-live="polite"></p>
+  <div id="responses"></div>
+ </div>
+ <button class="secondary" style="width:100%;margin-top:10px" id="restart">Revoir les questions ↻</button>
+</section>
+<footer>Un peu de douceur, quelques étoiles et plein de jolies idées ✨</footer>
+</main>
+<script>
+const steps=[
+ {title:"Pour commencer… quelle ambiance te ferait du bien ? 🌸",desc:"Choisis ce qui correspond le mieux à ton humeur.",multi:false,items:[["🫶","Un moment tout doux","Sans se presser"],["💬","Une vraie discussion","Prendre le temps de se comprendre"],["🌈","Un moment joyeux","Rire et changer d'air"],["🤍","Un peu de calme","Avancer à mon rythme"],["✨","Une surprise","Me laisser découvrir"]]},
+ {title:"Quelle sortie te tente le plus ? 💗",desc:"Tu peux sélectionner plusieurs idées.",multi:true,items:[["🏍️","Balade à moto","Le 25, si ça te dit"],["🍽️","Sortir manger","Un restaurant ou ton plat préféré"],["🍦","Glace ou goûter","Un petit plaisir gourmand"],["🎬","Cinéma","Choisir un film ensemble"],["🌅","Balade au coucher du soleil","Un joli moment dehors"],["🛍️","Petit tour en ville","Se promener et regarder les boutiques"],["📸","Séance photo","Créer quelques souvenirs"],["🎁","Petite surprise","Un cadeau choisi avec soin"]]},
+ {title:"Tu imagines ça à quel moment ? 🌙",desc:"On pourra s'organiser selon tes disponibilités.",multi:false,items:[["☀️","En journée","Profiter du soleil"],["🌇","En fin d'après-midi","Voir le ciel changer de couleur"],["🌙","En soirée","Une ambiance tranquille"],["🗓️","Un autre jour","Quand tu seras disponible"],["💫","À décider ensemble","On trouvera le bon moment"]]},
+ {title:"Et pendant notre moment, tu préfères… 🎀",desc:"Les petits détails font parfois les meilleurs souvenirs.",multi:true,items:[["🎶","De la musique","Partager nos chansons"],["🧋","Un jus ou une boisson","Se poser quelque part"],["🍰","Un dessert","Un petit plaisir en plus"],["🌳","Un joli endroit","Profiter du calme"],["🤳","Des photos ensemble","Garder des souvenirs"],["😂","Beaucoup rigoler","Faire les idiots un peu"],["🗣️","Parler de tout","Sans regarder l'heure"]]},
+ {title:"Quels petits gestes te feraient plaisir ? 🥹",desc:"Tu peux en choisir plusieurs. Ce sont des idées, pas des promesses imposées.",multi:true,items:[["💌","Une lettre personnelle","Quelques mots écrits pour toi"],["🌹","Des fleurs","Une petite attention"],["🎁","Un cadeau surprise","Quelque chose qui te ressemble"],["👂","Être vraiment écoutée","Prendre tes sentiments au sérieux"],["🤝","Des efforts concrets","Pas seulement des paroles"],["⏳","Du temps et de l'espace","Respecter ton rythme"]]},
+ {title:"À toi de personnaliser… 💭",desc:"Y a-t-il une activité, un endroit ou une petite envie que tu voudrais ajouter ?",multi:false,free:true,placeholder:"Ton idée, ton endroit préféré, une envie…"},
+ {title:"Un dernier petit mot ? 💗",desc:"Tu peux laisser un message à Lyam, lui dire ce que tu aimerais pour la suite ou simplement écrire ce qui te passe par la tête.",multi:false,free:true,placeholder:"Ton petit message…"}
+];
+let index=0;
+const answers=steps.map(()=>({selected:[],text:""}));
+const question=document.getElementById('question'),next=document.getElementById('next'),back=document.getElementById('back');
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function render(){
+ const s=steps[index],a=answers[index];
+ document.getElementById('stepLabel').textContent=['On commence tout doucement','Choisissons une sortie','Imaginons le moment','Les petits détails','Les attentions','Ton idée à toi','Un dernier mot'][index];
+ document.getElementById('stepCount').textContent=(index+1)+' / '+steps.length;
+ document.getElementById('bar').style.width=((index+1)/steps.length*100)+'%';
+ question.style.animation='none';void question.offsetWidth;question.style.animation='';
+ let html='<h2>'+s.title+'</h2><p class="desc">'+s.desc+'</p>';
+ if(s.items)html+='<div class="options">'+s.items.map(([e,t,d],i)=>'<button type="button" class="option '+(a.selected.includes(i)?'selected':'')+'" data-i="'+i+'" aria-pressed="'+a.selected.includes(i)+'"><span class="tick">✓</span><span class="emoji">'+e+'</span><strong>'+t+'</strong><small>'+d+'</small></button>').join('')+'</div>';
+ if(s.free)html+='<div class="field"><label for="answerText">Ton idée ou ton message (facultatif)</label><textarea id="answerText" maxlength="500" placeholder="'+s.placeholder+'">'+escapeHtml(a.text)+'</textarea></div>';
+ question.innerHTML=html;
+ question.querySelectorAll('.option').forEach(b=>b.addEventListener('click',()=>{
+  const n=Number(b.dataset.i);
+  a.selected=s.multi?(a.selected.includes(n)?a.selected.filter(x=>x!==n):[...a.selected,n]):[n];
+  render();
+ }));
+ const ta=document.getElementById('answerText');if(ta)ta.addEventListener('input',()=>a.text=ta.value);
+ back.classList.toggle('hidden',index===0);
+ next.textContent=index===steps.length-1?'Découvrir le récapitulatif 💌':'Continuer ✨';
+}
+next.addEventListener('click',()=>{
+ const ta=document.getElementById('answerText');if(ta)answers[index].text=ta.value;
+ if(index<steps.length-1){index++;render();}else showFinish();
+});
+back.addEventListener('click',()=>{if(index>0){index--;render();}});
+function buildText(){
+ let out='💗 Les choix d’Ambyyy...!! pour Lyam 💗\n\n';
+ steps.forEach((s,i)=>{
+  const a=answers[i],p=a.selected.map(n=>s.items?.[n]?.[1]).filter(Boolean);
+  out+=s.title+'\n'+(p.length?p.map(x=>'• '+x).join('\n')+'\n':'');
+  if(a.text.trim())out+='Son message : '+a.text.trim()+'\n';
+  if(!p.length&&!a.text.trim())out+='• Pas de réponse\n';
+  out+='\n';
+ });
+ return out+'À discuter ensemble avec douceur. 💗';
+}
+function showFinish(){
+ document.getElementById('wizard').classList.add('hidden');
+ document.getElementById('finish').classList.remove('hidden');
+ const html=steps.map((s,i)=>{
+  const a=answers[i],p=a.selected.map(n=>s.items?.[n]?.[1]).filter(Boolean);
+  return '<div class="answer"><strong>'+s.title+'</strong><br>'+(p.length?p.map(escapeHtml).join(' · '):'')+(a.text.trim()?'<br>“'+escapeHtml(a.text.trim())+'”':'')+(!p.length&&!a.text.trim()?'Aucune réponse':'')+'</div>';
+ }).join('');
+ document.getElementById('summary').innerHTML=html;
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+document.getElementById('restart').addEventListener('click',()=>{
+ index=0;answers.forEach(a=>{a.selected=[];a.text='';});
+ document.getElementById('finish').classList.add('hidden');document.getElementById('wizard').classList.remove('hidden');render();window.scrollTo({top:0,behavior:'smooth'});
+});
+for(let i=0;i<7;i++){const e=document.createElement('span');e.className='spark';e.textContent=['✦','♡','✧'][i%3];e.style.left=(8+i*13)+'vw';e.style.animationDelay=(i*1.15)+'s';e.style.fontSize=(12+(i%3)*3)+'px';document.body.appendChild(e);}
+render();
+</script>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import { getFirestore, collection, addDoc, getDocs, query, orderBy, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyBAcH0ea-F7dGX-RPk3kZbZ9dvMjQEVII8",
+  authDomain: "lettre-3a3e2.firebaseapp.com",
+  projectId: "lettre-3a3e2",
+  storageBucket: "lettre-3a3e2.firebasestorage.app",
+  messagingSenderId: "1047714317565",
+  appId: "1:1047714317565:web:20e0560b7170ae0ad62a94"
+};
+
+const ACCESS_CODE = "AMBY2026";
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+const saveButton = document.getElementById("saveAnswers");
+const saveStatus = document.getElementById("saveStatus");
+const adminStatus = document.getElementById("adminStatus");
+const responsesBox = document.getElementById("responses");
+const loginButton = document.getElementById("adminLogin");
+const logoutButton = document.getElementById("adminLogout");
+const accessInput = document.getElementById("accessCode");
+
+saveButton.addEventListener("click", async () => {
+  saveButton.disabled = true;
+  saveStatus.textContent = "Enregistrement en cours…";
+  try {
+    await addDoc(collection(db, "reponses_lettre"), {
+      answers: steps.map((step, i) => ({
+        question: step.title,
+        choices: answers[i].selected.map(n => step.items?.[n]?.[1]).filter(Boolean),
+        message: answers[i].text.trim()
+      })),
+      createdAt: serverTimestamp()
+    });
+    saveStatus.textContent = "Tes réponses ont bien été enregistrées. Merci 💗";
+    saveButton.textContent = "Réponses enregistrées ✓";
+  } catch (error) {
+    console.error(error);
+    saveStatus.textContent = "Impossible d'enregistrer. Vérifie les règles Firestore et la connexion.";
+    saveButton.disabled = false;
+  }
+});
+
+async function loadResponses() {
+  responsesBox.innerHTML = "";
+  const q = query(collection(db, "reponses_lettre"), orderBy("createdAt", "desc"));
+  const snap = await getDocs(q);
+  if (snap.empty) {
+    responsesBox.textContent = "Aucune réponse enregistrée pour le moment.";
+    return;
+  }
+  snap.forEach(docSnap => {
+    const data = docSnap.data();
+    const item = document.createElement("div");
+    item.className = "response-item";
+    item.textContent = (data.answers || []).map(a =>
+      a.question + "\\n" +
+      ((a.choices || []).length ? a.choices.join(" · ") : "Aucun choix") +
+      (a.message ? "\\nMessage : " + a.message : "")
+    ).join("\\n\\n");
+    responsesBox.appendChild(item);
+  });
+}
+
+loginButton.addEventListener("click", async () => {
+  if (accessInput.value.trim() !== ACCESS_CODE) {
+    adminStatus.textContent = "Code incorrect. Réessaie.";
+    return;
+  }
+  loginButton.classList.add("hidden");
+  logoutButton.classList.remove("hidden");
+  accessInput.classList.add("hidden");
+  adminStatus.textContent = "Code accepté. Chargement des réponses…";
+  try {
+    await loadResponses();
+    adminStatus.textContent = "Accès autorisé 💗";
+  } catch (error) {
+    console.error(error);
+    adminStatus.textContent = "Impossible de charger les réponses. Vérifie les règles Firestore.";
+    loginButton.classList.remove("hidden");
+    logoutButton.classList.add("hidden");
+    accessInput.classList.remove("hidden");
+  }
+});
+
+logoutButton.addEventListener("click", () => {
+  responsesBox.innerHTML = "";
+  accessInput.value = "";
+  accessInput.classList.remove("hidden");
+  loginButton.classList.remove("hidden");
+  logoutButton.classList.add("hidden");
+  adminStatus.textContent = "Accès fermé.";
+});
+</script>
+
+</body>
+</html>
